@@ -1,3 +1,153 @@
-h1 { color: #2E4863; border-bottom: 3px solid #2E4863; }
-h2 { color: #1f6f8b; }
-h3 { color: #555; font-style: italic; }
+/* ====== Variables ====== */
+:root {
+    --primario: #4f46e5;
+    --primario-oscuro: #3730a3;
+    --acento: #06b6d4;
+    --texto: #1e293b;
+    --texto-suave: #64748b;
+    --fondo: #eef2ff;
+    --tarjeta: #ffffff;
+}
+
+/* ====== Base ====== */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0f7fa 100%);
+    min-height: 100%;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--texto);
+    line-height: 1.7;
+    max-width: 860px;
+    margin: 40px auto;
+    padding: 0 40px 40px;
+    background: var(--tarjeta);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(79, 70, 229, 0.15);
+    overflow: hidden;
+    counter-reset: seccion;
+}
+
+/* ====== Título principal (banner) ====== */
+h1 {
+    margin: 0 -40px 35px;
+    padding: 50px 40px;
+    font-size: 2.2rem;
+    line-height: 1.2;
+    color: #fff;
+    background: linear-gradient(120deg, var(--primario), var(--acento));
+    position: relative;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 5px;
+    margin-top: 16px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* ====== Secciones (h2) numeradas ====== */
+h2 {
+    counter-increment: seccion;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0 15px;
+    padding-bottom: 10px;
+    font-size: 1.5rem;
+    color: var(--primario-oscuro);
+    border-bottom: 2px solid #e2e8f0;
+}
+
+h2::before {
+    content: counter(seccion);
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--primario);
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
+}
+
+/* ====== Subsecciones (h3) como tarjetas ====== */
+h3 {
+    margin: 22px 0 0;
+    padding: 12px 18px;
+    font-size: 1.1rem;
+    color: var(--primario-oscuro);
+    background: var(--fondo);
+    border-left: 5px solid var(--primario);
+    border-radius: 10px 10px 0 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+h3::before {
+    content: "▸ ";
+    color: var(--acento);
+}
+
+h3:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+}
+
+/* Si el h3 no tiene párrafo debajo, redondeamos completo */
+h3:has(+ h3),
+h3:has(+ h2),
+h3:last-of-type:not(:has(+ p)) {
+    border-radius: 10px;
+}
+
+/* ====== Párrafos ====== */
+p {
+    margin: 0 0 15px;
+    color: var(--texto-suave);
+    font-size: 1.02rem;
+}
+
+/* Párrafo pegado a un h3: forma parte de la tarjeta */
+h3 + p {
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border-left: 5px solid var(--primario);
+    border-radius: 0 0 10px 10px;
+}
+
+/* Párrafo de descripción bajo un h2 */
+h2 + p {
+    font-size: 1.1rem;
+    color: var(--texto);
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 640px) {
+    body {
+        margin: 0;
+        padding: 0 20px 30px;
+        border-radius: 0;
+    }
+
+    h1 {
+        margin: 0 -20px 25px;
+        padding: 35px 20px;
+        font-size: 1.6rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+}
