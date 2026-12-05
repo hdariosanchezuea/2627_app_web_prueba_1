@@ -4,22 +4,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ficha descriptiva de mi primera aplicación web">
     <title>Mi aplicación web</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <h1>MI PRIMER HTML EN CLASE DE APP WEB 2627</h1>
-    <h2>Problema que resuelve</h2>
-    <p>Descripción en dos líneas.</p>
-    <h2>Usuarios</h2>
-    <h3>Usuario principal</h3>
-    <p>...</p>
-    <h3>Usuario secundario</h3>
-    <p>...</p>
-    <h2>Funcionalidades</h2>
-    <h3>Registro</h3>
-    <h3>Consulta</h3>
+
+    <header>
+        <h1>MI PRIMER HTML EN CLASE DE APP WEB 2627</h1>
+        <ul class="meta">
+            <li>👤 Autor: Tu nombre</li>
+            <li>📚 Asignatura: Desarrollo de Aplicaciones Web</li>
+            <li>📅 <time datetime="2026-12-05">5 de diciembre de 2026</time></li>
+        </ul>
+    </header>
+
+    <nav aria-label="Navegación de la página">
+        <a href="#problema">Problema</a>
+        <a href="#usuarios">Usuarios</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+    </nav>
+
+    <main>
+
+        <section id="problema">
+            <h2>Problema que resuelve</h2>
+            <p>Describe en dos líneas qué dificultad enfrentan las personas y cómo tu aplicación la <strong>soluciona</strong>.</p>
+            <blockquote>
+                Una buena aplicación nace de un problema real, no de una idea sin contexto.
+            </blockquote>
+        </section>
+
+        <section id="usuarios">
+            <h2>Usuarios</h2>
+            <div class="tarjetas">
+                <article>
+                    <h3>Usuario principal</h3>
+                    <p>Quien usa la aplicación todos los días. Describe su perfil, edad y necesidad principal.</p>
+                    <ul>
+                        <li>Necesidad: <em>escribe aquí</em></li>
+                        <li>Nivel tecnológico: <em>básico / medio / avanzado</em></li>
+                    </ul>
+                </article>
+
+                <article>
+                    <h3>Usuario secundario</h3>
+                    <p>Quien administra o consulta la información. Describe su rol dentro del sistema.</p>
+                    <ul>
+                        <li>Necesidad: <em>escribe aquí</em></li>
+                        <li>Nivel tecnológico: <em>básico / medio / avanzado</em></li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section id="funcionalidades">
+            <h2>Funcionalidades</h2>
+            <div class="tarjetas">
+                <article>
+                    <h3>Registro</h3>
+                    <p>Permite crear nuevos datos o cuentas dentro de la aplicación.</p>
+                    <ul>
+                        <li>Formulario de ingreso</li>
+                        <li>Validación de campos</li>
+                        <li>Mensaje de confirmación</li>
+                    </ul>
+                </article>
+
+                <article>
+                    <h3>Consulta</h3>
+                    <p>Permite buscar y visualizar la información ya registrada.</p>
+                    <ul>
+                        <li>Listado general</li>
+                        <li>Búsqueda por filtros</li>
+                        <li>Detalle de cada registro</li>
+                    </ul>
+                </article>
+            </div>
+
+            <table>
+                <caption>Resumen de funcionalidades</caption>
+                <thead>
+                    <tr>
+                        <th>Funcionalidad</th>
+                        <th>Usuario</th>
+                        <th>Prioridad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Registro</td>
+                        <td>Principal</td>
+                        <td><mark>Alta</mark></td>
+                    </tr>
+                    <tr>
+                        <td>Consulta</td>
+                        <td>Principal y secundario</td>
+                        <td><mark>Media</mark></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 · Proyecto de clase · App Web 2627</p>
+    </footer>
+
 </body>
 
 </html>
