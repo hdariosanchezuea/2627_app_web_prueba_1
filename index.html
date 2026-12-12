@@ -1,118 +1,175 @@
 <!DOCTYPE html>
+<!-- DOCTYPE: le dice al navegador que este documento es HTML5 -->
 <html lang="es">
+<!-- html: raíz del documento. lang="es" = idioma español (lectores de pantalla y traductor) -->
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ficha descriptiva de mi primera aplicación web">
-    <title>Mi aplicación web</title>
-    <link rel="stylesheet" href="style.css">
+  <!-- head: información SOBRE la página. No se ve en pantalla -->
+  <meta charset="UTF-8">
+  <!-- charset: codificación de caracteres. Sin ella las tildes se ven mal (QuiÃ©nes) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- viewport: hace que la página se adapte al ancho del celular -->
+  <title>Mi Emprendimiento | Semana 3</title>
+  <!-- title: texto de la pestaña del navegador y del resultado en Google -->
+
+  <!-- ============================================================
+       MODO DEMOSTRACIÓN (opcional, bórralo al terminar la clase):
+       dibuja un borde y una etiqueta sobre cada etiqueta semántica
+       para que la clase vea la estructura. No es parte de la tarea.
+       ============================================================ -->
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.5; }
+    header, nav, main, section, article, aside, footer {
+      border: 2px dashed; margin: 10px 0; padding: 10px; position: relative;
+    }
+    header  { border-color: #c0392b; }
+    nav     { border-color: #d68910; }
+    main    { border-color: #1e8449; }
+    section { border-color: #2471a3; }
+    article { border-color: #7d3c98; }
+    aside   { border-color: #17a589; }
+    footer  { border-color: #5d6d7e; }
+    header::before  { content: "<header>";  color: #c0392b; }
+    nav::before     { content: "<nav>";     color: #d68910; }
+    main::before    { content: "<main>";    color: #1e8449; }
+    section::before { content: "<section>"; color: #2471a3; }
+    article::before { content: "<article>"; color: #7d3c98; }
+    aside::before   { content: "<aside>";   color: #17a589; }
+    footer::before  { content: "<footer>";  color: #5d6d7e; }
+    header::before, nav::before, main::before, section::before,
+    article::before, aside::before, footer::before {
+      display: block; font: bold 12px monospace; margin-bottom: 6px;
+    }
+    /* main y aside lado a lado (este div es solo de maquetación) */
+    .contenedor { display: flex; gap: 15px; align-items: flex-start; }
+    .contenedor main { flex: 3; }
+    .contenedor aside { flex: 1; }
+    nav ul { list-style: none; display: flex; gap: 20px; padding: 0; margin: 0; }
+    img { max-width: 100%; height: auto; }
+    iframe { max-width: 100%; }
+  </style>
 </head>
 
 <body>
+  <!-- body: todo lo que el usuario ve -->
 
-    <header>
-        <h1>MI PRIMER HTML EN CLASE DE APP WEB 2627</h1>
-        <ul class="meta">
-            <li>👤 Autor: Tu nombre</li>
-            <li>📚 Asignatura: Desarrollo de Aplicaciones Web</li>
-            <li>📅 <time datetime="2026-12-05">5 de diciembre de 2026</time></li>
-        </ul>
-    </header>
+  <header>
+    <!-- header: cabecera de la página (título, logo, menú) -->
+    <h1>Mi Emprendimiento: Nombre del Proyecto</h1>
+    <!-- h1: título principal. Solo UNO por página -->
 
-    <nav aria-label="Navegación de la página">
-        <a href="#problema">Problema</a>
-        <a href="#usuarios">Usuarios</a>
-        <a href="#funcionalidades">Funcionalidades</a>
+    <nav>
+      <!-- nav: bloque de navegación principal -->
+      <ul>
+        <!-- ul + li: un menú es una lista de opciones -->
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#quienes-somos">Quiénes Somos</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <!-- a href="#id": enlace interno. Debe coincidir EXACTO con el id de la sección -->
+      </ul>
     </nav>
+  </header>
+
+  <div class="contenedor">
+    <!-- div: solo para colocar main y aside lado a lado. No tiene significado semántico -->
 
     <main>
+      <!-- main: contenido central y único de la página. Solo UNO -->
 
-        <section id="problema">
-            <h2>Problema que resuelve</h2>
-            <p>Describe en dos líneas qué dificultad enfrentan las personas y cómo tu aplicación la <strong>soluciona</strong>.</p>
-            <blockquote>
-                Una buena aplicación nace de un problema real, no de una idea sin contexto.
-            </blockquote>
-        </section>
+      <section id="inicio">
+        <!-- section: bloque temático; lleva su propio encabezado h2 -->
+        <h2>Inicio</h2>
+        <!-- h2: subtítulo de sección (jerarquía h1 → h2 → h3) -->
+        <p>
+          Bienvenido a nuestro proyecto. Aquí presentamos de forma breve de qué
+          se trata, a quién ayudamos y qué problema buscamos resolver con nuestra
+          propuesta.
+        </p>
+        <!-- p: párrafo de texto -->
+      </section>
 
-        <section id="usuarios">
-            <h2>Usuarios</h2>
-            <div class="tarjetas">
-                <article>
-                    <h3>Usuario principal</h3>
-                    <p>Quien usa la aplicación todos los días. Describe su perfil, edad y necesidad principal.</p>
-                    <ul>
-                        <li>Necesidad: <em>escribe aquí</em></li>
-                        <li>Nivel tecnológico: <em>básico / medio / avanzado</em></li>
-                    </ul>
-                </article>
+      <section id="quienes-somos">
+        <h2>Quiénes Somos</h2>
+        <p>
+          Somos un emprendimiento nacido de la necesidad de ofrecer soluciones
+          cercanas y confiables a nuestra comunidad. Comenzamos como una idea
+          sencilla y, con trabajo constante, la convertimos en un proyecto que hoy
+          atiende a personas y negocios de la región. Nuestro propósito es
+          mejorar la vida de nuestros clientes mediante productos y servicios de
+          calidad, con atención personalizada y precios justos. Creemos en la
+          honestidad, la responsabilidad y el aprendizaje continuo como valores
+          fundamentales de nuestro equipo. Además, usamos la tecnología web para
+          llegar a más personas, comunicarnos mejor y mostrar de manera clara todo
+          lo que hacemos. Nuestra meta es crecer junto a quienes confían en
+          nosotros, manteniendo siempre el compromiso con la excelencia.
+        </p>
+        <img src="https://placehold.co/600x300?text=Imagen+del+proyecto"
+             alt="Imagen representativa del emprendimiento y su equipo de trabajo">
+        <!-- img: inserta una imagen. alt = texto alternativo (accesibilidad y SEO). OBLIGATORIO -->
+      </section>
 
-                <article>
-                    <h3>Usuario secundario</h3>
-                    <p>Quien administra o consulta la información. Describe su rol dentro del sistema.</p>
-                    <ul>
-                        <li>Necesidad: <em>escribe aquí</em></li>
-                        <li>Nivel tecnológico: <em>básico / medio / avanzado</em></li>
-                    </ul>
-                </article>
-            </div>
-        </section>
+      <section id="servicios">
+        <h2>Servicios o Productos</h2>
+        <ul>
+          <li>Servicio o producto 1: descripción breve</li>
+          <li>Servicio o producto 2: descripción breve</li>
+          <li>Servicio o producto 3: descripción breve</li>
+          <li>Servicio o producto 4: descripción breve</li>
+        </ul>
+        <!-- ul/li: lista SIN orden. Si el orden importara se usaría ol -->
 
-        <section id="funcionalidades">
-            <h2>Funcionalidades</h2>
-            <div class="tarjetas">
-                <article>
-                    <h3>Registro</h3>
-                    <p>Permite crear nuevos datos o cuentas dentro de la aplicación.</p>
-                    <ul>
-                        <li>Formulario de ingreso</li>
-                        <li>Validación de campos</li>
-                        <li>Mensaje de confirmación</li>
-                    </ul>
-                </article>
+        <article>
+          <!-- article: contenido independiente que tendría sentido por sí solo
+               (una tarjeta de producto, una noticia, una reseña) -->
+          <h3>Producto destacado</h3>
+          <p>Este bloque podría publicarse solo, en otro sitio, y se entendería igual.</p>
+        </article>
+      </section>
 
-                <article>
-                    <h3>Consulta</h3>
-                    <p>Permite buscar y visualizar la información ya registrada.</p>
-                    <ul>
-                        <li>Listado general</li>
-                        <li>Búsqueda por filtros</li>
-                        <li>Detalle de cada registro</li>
-                    </ul>
-                </article>
-            </div>
+      <section id="contacto">
+        <h2>Contacto</h2>
+        <address>
+          <!-- address: etiqueta semántica para datos de contacto -->
+          <p>Correo: <a href="mailto:correo@ejemplo.com">correo@ejemplo.com</a></p>
+          <!-- mailto: abre el programa de correo -->
+          <p>Teléfono: <a href="tel:+593999999999">+593 99 999 9999</a></p>
+          <!-- tel: en el celular, marca el número al tocarlo -->
+          <p>Dirección: Calle Principal y Secundaria, Riobamba, Ecuador</p>
+        </address>
+        <p>Síguenos en:</p>
+        <ul>
+          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+        </ul>
+        <!-- target="_blank": abre en pestaña nueva. rel: medida de seguridad -->
 
-            <table>
-                <caption>Resumen de funcionalidades</caption>
-                <thead>
-                    <tr>
-                        <th>Funcionalidad</th>
-                        <th>Usuario</th>
-                        <th>Prioridad</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Registro</td>
-                        <td>Principal</td>
-                        <td><mark>Alta</mark></td>
-                    </tr>
-                    <tr>
-                        <td>Consulta</td>
-                        <td>Principal y secundario</td>
-                        <td><mark>Media</mark></td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
+        <h3>Conócenos en video</h3>
+        <iframe width="560" height="315"
+                src="https://www.youtube.com/embed/ID_DEL_VIDEO"
+                title="Video relacionado con el proyecto"
+                allowfullscreen></iframe>
+        <!-- iframe: "ventana" que incrusta otra página dentro de la tuya.
+             Con YouTube se usa el enlace /embed/ID, NO el de watch?v=
+             Reemplaza ID_DEL_VIDEO por el código de tu video. -->
+      </section>
     </main>
 
-    <footer>
-        <p>© 2026 · Proyecto de clase · App Web 2627</p>
-    </footer>
+    <aside>
+      <!-- aside: contenido complementario, secundario respecto al principal -->
+      <h2>Información adicional</h2>
+      <h3>Horarios de atención</h3>
+      <p>Lunes a viernes: 08:00 - 18:00<br>Sábados: 09:00 - 13:00</p>
+      <h3>Promoción</h3>
+      <p>10% de descuento en tu primera compra.</p>
+    </aside>
+  </div>
+
+  <footer>
+    <!-- footer: pie de página (autor, materia, año, derechos) -->
+    <p>Estudiante: Nombre Apellido | Asignatura: Desarrollo de Aplicaciones Web | Año: 2026</p>
+  </footer>
 
 </body>
-
 </html>
